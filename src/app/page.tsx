@@ -123,7 +123,7 @@ export default function Home() {
         <Project git="synthesizer" title="Handmade Synthesizer" />
         <Project git="jordun.com" title="Personal Website" />
         <ProjectHTMLLink
-          link="/deadlock-meta-analyzer.html"
+          link="/deadlock-meta-analyzer"
           title="Deadlock Meta Analyzer"
         />
       </div>

@@ -1,20 +1,23 @@
 // reenable flash effect by flipping default value
 export const scrollToSection = (id: string, flash = false) => {
   const element = document.getElementById(id);
-  if (element) {
-    element.scrollIntoView({
-      inline: "start",
-      behavior: "smooth",
-    });
-    if(!flash) return;
-    setTimeout(() => {
-      window.location.hash = `#${id}`;
-      element.classList.add("animate-flash");
-      setTimeout(() => {
-        element.classList.remove("animate-flash");
-      }, 2000);
-    }, 250);
+  if (!element) {
+    // the section is on the home page and this is another page
+    window.location.href = `/#${id}`;
+    return;
   }
+  element.scrollIntoView({
+    inline: "start",
+    behavior: "smooth",
+  });
+  if (!flash) return;
+  setTimeout(() => {
+    window.location.hash = `#${id}`;
+    element.classList.add("animate-flash");
+    setTimeout(() => {
+      element.classList.remove("animate-flash");
+    }, 2000);
+  }, 250);
 };
 
 export const LinkHoverAnimation = () => {

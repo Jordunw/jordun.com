@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { GITHUB } from "@/app/constants";
 
 interface ProjectProps {
@@ -52,14 +53,14 @@ const ProjectHTMLLink: React.FC<ProjectHTMLLinkProps> = ({ link, title }) => {
             </h3>
           </div>
           {/* right half */}
-          <a
+          <Link
             href={link}
             className="flex flex-col items-center w-[30%] py-3 px-3 h-full bg-gradient-to-r from-primarygradient to-primarygradient2 hover:from-primary hover:to-primarylight cursor-pointer justify-center"
           >
             <span className="text-white font-semibold opacity-80">
               View Project &rarr;
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </div>

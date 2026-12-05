@@ -10,6 +10,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // generated copy of deadlock-analysis/dla/itemvalue.js (python -m dla.dashboard)
+  { ignores: ["src/app/deadlock-meta-analyzer/_lib/itemvalue.js"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
