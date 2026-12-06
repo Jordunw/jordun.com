@@ -5,6 +5,8 @@ import type { Content } from "@/content";
 import { useSetTheme } from "../ThemePicker";
 import { PICKABLE } from "../themes";
 import { MonitorBadge } from "./art/Badges";
+import PlayNow from "./art/PlayNow";
+import Wordmark from "./art/Wordmark";
 import { PageLink, type PageId } from "./nav";
 import { TLink, type Target } from "./ui";
 
@@ -19,16 +21,11 @@ const TABS: [PageId, string][] = [
   ["contact", "Contact"],
 ];
 
-function Wordmark({ content, small }: { content: Content; small?: boolean }) {
+function Logo({ content, small }: { content: Content; small?: boolean }) {
   const last = content.name.slice(content.firstName.length).trim();
   return (
-    <PageLink page="home" aria-label={`${content.name}: home`} className="pg-display block -rotate-2 text-center leading-[0.82]">
-      <span className={`pg-outline block text-white ${small ? "text-[30px]" : "text-[40px] md:text-[48px]"}`} style={{ "--o": "#0b2f5c" } as React.CSSProperties}>
-        {content.firstName.toUpperCase()}
-      </span>
-      <span className={`pg-outline block text-[#ffcc1a] ${small ? "text-[21px]" : "text-[27px] md:text-[32px]"}`} style={{ "--o": "#3b2300" } as React.CSSProperties}>
-        {last.toUpperCase()}
-      </span>
+    <PageLink page="home" aria-label={`${content.name}: home`} className={`block ${small ? "w-[150px]" : "w-[176px] md:w-[196px]"}`}>
+      <Wordmark first={content.firstName} last={last} glow={!small} />
     </PageLink>
   );
 }
@@ -111,13 +108,13 @@ export function Header({ content, page, strip }: { content: Content; page: PageI
     <header className="pg-header relative z-20">
       <div className="mx-auto grid max-w-[960px] grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 px-3 pt-2 md:h-[122px] md:grid-cols-[196px_minmax(0,1fr)_176px] md:grid-rows-[60px_62px] md:pt-0">
         <div className="col-start-1 row-start-1 self-center py-2 md:row-span-2 md:pb-4">
-          <Wordmark content={content} />
+          <Logo content={content} />
         </div>
         <div className="col-start-2 row-start-1 flex flex-col items-center gap-3 self-start md:col-start-3 md:row-span-2">
           <ThemeSelect />
-          <a href={content.links.resume} target="_blank" rel="noopener noreferrer" className="pg-bigpill mb-3 h-[54px] w-[150px] md:h-[58px] md:w-[158px]">
-            <span className="pg-comic pg-outline-thin relative inline-block -skew-x-6 text-[25px] text-white md:text-[27px]">Résumé!</span>
-          </a>
+          <PageLink page="map" aria-label="Play now: open the island map" className="pg-playnow mb-2 block h-[60px] w-[146px] md:h-[66px] md:w-[159px]">
+            <PlayNow />
+          </PageLink>
         </div>
         <nav aria-label="Main" className="col-span-2 row-start-2 flex flex-wrap justify-center gap-x-1 self-end pb-1 pt-2 md:col-span-1 md:col-start-2 md:row-start-1 md:pt-0">
           {TABS.map(([id, label]) => (
@@ -147,7 +144,7 @@ export function Footer({ content }: { content: Content }) {
       {/* stretches to the bottom of the window on short pages */}
       <div className="pg-footer mx-auto grid w-full max-w-[960px] flex-1 content-start items-center gap-5 rounded-t-[44px] px-6 pb-8 pt-7 md:grid-cols-[170px_1fr_170px]">
         <div className="mx-auto">
-          <Wordmark content={content} small />
+          <Logo content={content} small />
         </div>
         <div className="text-center">
           <nav aria-label="Footer" className="text-[12px] font-bold text-white">
@@ -164,7 +161,8 @@ export function Footer({ content }: { content: Content }) {
             © {new Date().getFullYear()} {content.name}. All rights reserved.
           </p>
           <p className="mt-1 text-[10px] text-[#b5e3f3]">
-            A fan-made homage to 2000s game websites. All art is original; not affiliated with Disney or Club Penguin.
+            A fan-made homage to the 2011 Club Penguin website. Club Penguin and its art belong to Disney; this site is not
+            affiliated with or endorsed by Disney.
           </p>
         </div>
         <div className="flex items-end justify-center gap-3">

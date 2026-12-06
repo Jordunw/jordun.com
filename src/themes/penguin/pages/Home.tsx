@@ -2,25 +2,17 @@
 
 import type { ComponentProps } from "react";
 import type { Content } from "@/content";
-import Island, { Clouds } from "../art/Island";
 import Penguin from "../art/Penguin";
+import HomeScene, { type HomeLines } from "../scenes/HomeScene";
 import { TLink, type Target } from "../ui";
 
-const HERO_BG =
-  "linear-gradient(to bottom, #0a5ea7 0%, #1a6db6 43%, #9fd8f2 43.6%, #2aa6d0 44.4%, #0186b1 47%, #0186b1 100%)";
-
-/** Split a title over two lines of about equal length. */
-function twoLines(title: string): [string, string] {
-  const words = title.split(" ");
-  let best: [string, string] = [title, ""];
-  let bestDiff = Infinity;
-  for (let i = 1; i < words.length; i++) {
-    const a = words.slice(0, i).join(" ");
-    const b = words.slice(i).join(" ");
-    if (Math.abs(a.length - b.length) < bestDiff) [best, bestDiff] = [[a, b], Math.abs(a.length - b.length)];
-  }
-  return best;
-}
+/** What the penguins in the scene say when you point at them. */
+const LINES: HomeLines = {
+  front: "Hi! Press Play Now to explore!",
+  side: "Psst... the résumé is in the ski lodge!",
+  chat: ["Did you see the new project?", "The stats one? It's on the badge!", "Forest built this whole site too.", "Even the igloo? Neat!"],
+  badge: ["NEW", "PROJECT!"],
+};
 
 type Card = { title: string; blurb: string; cta: string; to: Target; penguin: ComponentProps<typeof Penguin> };
 
@@ -83,12 +75,8 @@ export default function Home({ content }: { content: Content }) {
   ];
   return (
     <>
-      <section className="relative overflow-hidden" style={{ background: HERO_BG }}>
-        <Clouds side="left" />
-        <Clouds side="right" />
-        <div className="relative mx-auto max-w-[1000px]">
-          <Island featured={featured && { href: featured.href, lines: twoLines(featured.title) }} />
-        </div>
+      <section className="pg-hero relative overflow-hidden">
+        <HomeScene lines={LINES} badge={featured && { href: featured.href, label: `New project: ${featured.title}` }} />
       </section>
       <section className="relative z-10 mx-auto max-w-[920px] px-2 pb-10 pt-4">
         <div className="pg-cards grid grid-cols-2 gap-x-4 gap-y-6 px-4 pb-6 pt-2 sm:px-6 lg:grid-cols-5 lg:gap-x-5">

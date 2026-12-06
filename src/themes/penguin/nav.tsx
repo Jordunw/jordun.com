@@ -4,9 +4,9 @@
 // request), and clicks move between pages with history.pushState: instant, and Next keeps useSearchParams in
 // sync with it, so Back and Forward work. Without JavaScript the links are ordinary page loads.
 import { useSearchParams } from "next/navigation";
-import type { AnchorHTMLAttributes, MouseEvent } from "react";
+import type { AnchorHTMLAttributes } from "react";
 
-export const PAGES = ["home", "about", "experience", "projects", "contact"] as const;
+export const PAGES = ["home", "about", "experience", "projects", "contact", "map", "igloo"] as const;
 export type PageId = (typeof PAGES)[number];
 
 /** The page the URL names, or home. */
@@ -22,10 +22,17 @@ export function hrefFor(page: PageId, params?: Record<string, string>): string {
   return s ? `/?${s}` : "/";
 }
 
-/** A click handler that moves to `href` in place, leaving modified clicks (new tab etc.) to the browser. */
-export function navigate(e: MouseEvent, href: string) {
+type Click = Pick<MouseEvent, "defaultPrevented" | "button" | "metaKey" | "ctrlKey" | "shiftKey" | "altKey" | "preventDefault">;
+
+/** A click handler (React or DOM) that moves to `href` in place, leaving modified clicks (new tab etc.) to the browser. */
+export function navigate(e: Click, href: string) {
   if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
+  go(href);
+}
+
+/** Move to `href` in place. */
+export function go(href: string) {
   window.history.pushState(null, "", href);
   window.scrollTo(0, 0);
 }

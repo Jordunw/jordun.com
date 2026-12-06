@@ -4,15 +4,18 @@ import { useSearchParams } from "next/navigation";
 import type { Content } from "@/content";
 import type { ThemeProps } from "../themes";
 import IceEdges from "./art/IceEdges";
-import { lilita, luckiest } from "./fonts";
+import { fontVariables } from "./fonts";
 import { Footer, Header, type Strip } from "./Frame";
 import { slug, usePage, type PageId } from "./nav";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Experience, { selectedJob } from "./pages/Experience";
 import Home from "./pages/Home";
+import IglooPage from "./pages/Igloo";
+import MapPage from "./pages/Map";
 import Projects from "./pages/Projects";
 import "./penguin.css";
+import { activePlaces } from "./scenes/places";
 
 // Penguin Island: the site as a 2011-era kids' game website. Pages are /?page=<id> (see nav.tsx).
 
@@ -26,7 +29,7 @@ function stripFor(page: PageId, content: Content, job: string | null): Strip {
         ticker: [
           current && `Now: ${current.title} at ${current.company}`,
           featured && `New project: ${featured.title}`,
-          "Click a building to explore the island",
+          "Press Play Now to explore the island",
         ].filter((t): t is string => !!t),
       };
     }
@@ -52,6 +55,16 @@ function stripFor(page: PageId, content: Content, job: string | null): Strip {
       return {
         links: content.projects.map((p) => ({ label: p.title, to: { href: p.href, external: p.kind === "repo" } })),
       };
+    case "map":
+      return { links: activePlaces(content).map((p) => ({ label: p.label, to: p.to })) };
+    case "igloo":
+      return {
+        links: [
+          { label: "Map", to: { page: "map" } },
+          { label: "My Igloo", to: { page: "igloo" }, active: true },
+          { label: "About Me", to: { page: "about" } },
+        ],
+      };
     case "contact":
       return {
         links: [
@@ -67,7 +80,7 @@ export default function PenguinIsland({ content }: ThemeProps) {
   const page = usePage();
   const job = useSearchParams().get("job");
   return (
-    <div className={`theme-penguin ${lilita.variable} ${luckiest.variable} relative flex min-h-screen flex-col overflow-x-clip`}>
+    <div className={`theme-penguin ${fontVariables} relative flex min-h-screen flex-col overflow-x-clip`}>
       {page !== "home" && <IceEdges />}
       <Header content={content} page={page} strip={stripFor(page, content, job)} />
       <main>
@@ -76,6 +89,8 @@ export default function PenguinIsland({ content }: ThemeProps) {
         {page === "experience" && <Experience content={content} job={job} />}
         {page === "projects" && <Projects content={content} />}
         {page === "contact" && <Contact content={content} />}
+        {page === "map" && <MapPage content={content} />}
+        {page === "igloo" && <IglooPage />}
       </main>
       <Footer content={content} />
     </div>

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "homepage",
+    "src": "assets/swf/homepage/WwwSceneSwfHomepageScene_2.swf",
+    "out": "public/penguin/homepage.json",
+    "noRoot": true,
+    "symbols": ["MainBackground", "IslandGraphic", "JetpackSmoke"]
+  },
+  {
+    "name": "map",
+    "src": "assets/swf/map/Map2011.swf",
+    "out": "public/penguin/map.json",
+    "drop": ["tint", "noteContainer", "navContainer", "id_1", "id_2", "id_3", "id_4"]
+  },
+  {
+    "name": "igloo-background",
+    "src": "assets/swf/igloo/background.swf",
+    "out": "public/penguin/igloo-background.json"
+  },
+  {
+    "name": "igloo",
+    "src": "assets/swf/igloo/snowy_backyard.swf",
+    "out": "public/penguin/igloo.json",
+    "drop": ["trash_area", "waypointsClip", "block_mc", "room_area", "wall_area", "pet_area", "triggers_mc"],
+    "symbols": ["ball"]
+  }
+]

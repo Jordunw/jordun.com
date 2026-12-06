@@ -29,10 +29,31 @@ The Deadlock dashboard and the 404 page always use the classic theme's frame (`s
 The themes:
 
 - `classic`: the default.
-- `penguin` (Penguin Island): a homage to 2011-era kids' game websites. It has subpages at `/?page=about`,
-  `experience`, `projects` and `contact`, which the server renders from the URL and the browser switches between
-  without reloading (`src/themes/penguin/nav.tsx`). All its art is original SVG in `src/themes/penguin/art/`;
-  one `Penguin` component draws every character.
+- `penguin` (Penguin Island): the 2011 Club Penguin website. It has subpages at `/?page=about`, `experience`,
+  `projects`, `contact`, `map` and `igloo`, which the server renders from the URL and the browser switches between
+  without reloading (`src/themes/penguin/nav.tsx`). The home page scene, the map (Play Now) and the igloo are the
+  original Flash movies, played by a small player of our own (below); the header's Play Now button is drawn from
+  the original too, and the fonts are the ones the movies embedded. The cards' penguins (`art/Penguin.tsx`) are
+  original drawings.
+
+### The penguin theme's Flash movies
+
+The movies are in `assets/swf/`. `scripts/swf/convert.mjs` turns each one listed in `scripts/swf/movies.json` into
+a JSON file in `public/penguin/`: every shape as SVG (drawn by [JPEXS FFDec](https://github.com/jindrapetrik/jpexs-decompiler),
+which needs Java) and every clip's timeline. `src/themes/penguin/flash/player.ts` plays those as SVG: clips with
+their own playheads, masks, color transforms, filters, buttons, text fields. What a movie's ActionScript did is
+ported by hand into its scene in `src/themes/penguin/scenes/`.
+
+```
+node scripts/swf/convert.mjs                     # convert every movie (set FFDEC to FFDec's folder; default E:/apps/ffdec)
+node scripts/swf/convert.mjs --tree <file.swf>   # list a movie's named clips, to script them
+python scripts/swf/snapshots.py http://localhost:3000   # redo the pictures shown while a scene loads
+```
+
+- Map places: `scenes/places.ts` lists them all; give one a `to` and a `label` and it becomes a link with a tooltip.
+- Igloo furniture: add the furniture's SWF to `movies.json` (its symbol under `symbols`), convert, then add a kind to
+  `FURNITURE` in `scenes/furniture.ts` (with a `setup` for what it does) and place it in `ROOM`.
+- What the penguins on the home page say: `LINES` in `pages/Home.tsx`.
 
 ## Deadlock Meta Analyzer
 
