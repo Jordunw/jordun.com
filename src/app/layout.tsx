@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { montserrat } from "./fonts/fonts";
-import Navbar from "./components/navbar/client/navbar";
-import Footer from "./components/navbar/client/footer";
 
 export const metadata: Metadata = {
   title: "Forest McKinney",
@@ -14,6 +11,7 @@ export const viewport: Viewport = {
   initialScale: 1.0,
 };
 
+// No frame here: each theme draws its own (src/themes). The dashboard and the 404 page add the classic one.
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -21,15 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>
-        <div className="flex flex-col min-h-screen">
-          <main className={`${montserrat.className} antialiased flex-1`}>
-            <Navbar />
-            <div>{children}</div>
-          </main>
-          <Footer />
-        </div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

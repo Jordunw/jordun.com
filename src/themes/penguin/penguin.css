@@ -1,0 +1,320 @@
+/* Penguin Island: the 2011 Club Penguin website. Colors sampled from period captures. */
+.theme-penguin {
+  --pg-header: #00559c;
+  --pg-sky: #0a5ea7;
+  --pg-navy: #023a69;
+  --pg-tab: #1b6aba;
+  --pg-pill: #0260bd;
+  --pg-ocean: #0186b1;
+  --pg-teal: #03a0c3;
+  --pg-teal-light: #35b3cf;
+  --pg-footer: #0289b6;
+  --pg-cream-band: #fefde1;
+  --pg-cream: #fffaba;
+  --pg-cream-edge: #ffe48f;
+  --pg-title: #01539c;
+  --pg-link: #0b5bb5;
+  --pg-ice: #c2e4f9;
+  --pg-ice-light: #e6f5f9;
+  --pg-accent: #ffb000;
+  --pg-orange: #f7a823;
+  --pg-ink: #1b1b1b;
+  font-family: Verdana, Tahoma, Arial, Helvetica, sans-serif;
+  color: #23384f;
+}
+
+/* the page: header band above, ocean below. The sky between is the Flash scene at the top of every page (the
+   home page's hero, or the backdrop behind the others). On <body> so it covers overscroll. */
+body:has(.theme-penguin) {
+  background: linear-gradient(to bottom, #00559c 0, #00559c 200px, #0186b1 200px) no-repeat #0186b1;
+}
+
+.theme-penguin .pg-display {
+  font-family: var(--font-burbank);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.theme-penguin .pg-comic {
+  font-family: var(--font-facefront);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+/* text with a thick cartoon outline (text-shadow, so it works in every browser) */
+.theme-penguin .pg-outline {
+  --o: var(--pg-ink);
+  text-shadow:
+    -3px -3px 0 var(--o), -2px -3px 0 var(--o), 0 -3px 0 var(--o), 2px -3px 0 var(--o), 3px -3px 0 var(--o),
+    3px -2px 0 var(--o), 3px 0 0 var(--o), 3px 2px 0 var(--o), 3px 3px 0 var(--o), 2px 3px 0 var(--o),
+    0 3px 0 var(--o), -2px 3px 0 var(--o), -3px 3px 0 var(--o), -3px 2px 0 var(--o), -3px 0 0 var(--o),
+    -3px -2px 0 var(--o), 2px 6px 0 rgba(0, 0, 0, 0.35);
+}
+.theme-penguin .pg-outline-thin {
+  --o: var(--pg-ink);
+  text-shadow:
+    -2px -2px 0 var(--o), 0 -2px 0 var(--o), 2px -2px 0 var(--o), 2px 0 0 var(--o), 2px 2px 0 var(--o),
+    0 2px 0 var(--o), -2px 2px 0 var(--o), -2px 0 0 var(--o), 1px 3px 0 rgba(0, 0, 0, 0.3);
+}
+.theme-penguin .pg-soft-shadow {
+  text-shadow: 0 2px 0 rgba(0, 20, 60, 0.45);
+}
+
+/* header */
+.theme-penguin .pg-header {
+  background: linear-gradient(to bottom, #0a63ad 0, var(--pg-header) 60%);
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.08);
+}
+.theme-penguin .pg-tab {
+  border-radius: 12px;
+  padding: 4px 7px 6px;
+  transition: background-color 0.12s;
+}
+@media (min-width: 640px) {
+  .theme-penguin .pg-tab {
+    padding: 4px 12px 6px;
+  }
+}
+.theme-penguin .pg-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.theme-penguin .pg-tab[aria-current="page"] {
+  background: linear-gradient(to bottom, #2b7ccb, var(--pg-tab));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.theme-penguin .pg-strip {
+  background: var(--pg-navy);
+  border-radius: 22px 22px 0 0;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35);
+}
+.theme-penguin .pg-strip a:hover {
+  text-decoration: underline;
+}
+.theme-penguin .pg-select-tab {
+  background: linear-gradient(to bottom, #ffffff, #d4e8f6);
+  border: 2px solid #8fc0e6;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* the big glossy call-to-action pill */
+.theme-penguin .pg-bigpill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #2f8ae0 0%, var(--pg-pill) 50%, #014e9e 100%);
+  border: 3px solid var(--pg-ink);
+  box-shadow: 0 0 0 4px #39a9ee, 0 4px 0 4px rgba(0, 20, 60, 0.35);
+  transition: transform 0.12s, filter 0.12s;
+}
+.theme-penguin .pg-bigpill::before {
+  content: "";
+  position: absolute;
+  inset: 3px 10px 52% 10px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08));
+  pointer-events: none;
+}
+.theme-penguin .pg-bigpill:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+}
+
+/* small "Learn more" pill on the teal cards panel */
+.theme-penguin .pg-learn {
+  display: block;
+  border-radius: 999px;
+  background: var(--pg-teal-light);
+  color: #0b4d8c;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 4px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: background-color 0.12s, color 0.12s;
+}
+.theme-penguin .pg-learn:hover {
+  background: #7fd3e6;
+  color: #063868;
+}
+
+/* panels */
+.theme-penguin .pg-cream {
+  background: linear-gradient(to bottom, #fffcd9, #fff6b3);
+  border: 4px solid var(--pg-cream-edge);
+  border-radius: 16px;
+}
+.theme-penguin .pg-ice {
+  background: linear-gradient(to bottom, #edf8fe, var(--pg-ice));
+  border: 2px solid #b4daf2;
+  border-radius: 14px;
+}
+.theme-penguin .pg-sheet {
+  background: #fff;
+  border-left: 3px solid var(--pg-navy);
+  border-right: 3px solid var(--pg-navy);
+}
+.theme-penguin .pg-titleband {
+  background: var(--pg-cream-band);
+  border-bottom: 2px solid #efe9b8;
+}
+
+/* the Experience page's vertical job tabs; the selected one merges into the panel */
+.theme-penguin .pg-jobtab {
+  background: linear-gradient(to bottom, #f6fcff, var(--pg-ice-light));
+  border-bottom: 2px solid #fff;
+  transition: background-color 0.12s;
+}
+.theme-penguin .pg-jobtab:hover {
+  background: #f9fdff;
+}
+.theme-penguin .pg-jobtab[aria-current="page"] {
+  background: transparent;
+  box-shadow: inset 4px 0 0 var(--pg-accent);
+}
+
+/* glossy light-blue action badge in a page's title band */
+.theme-penguin .pg-badge {
+  background: linear-gradient(to bottom, #ffffff 0%, #e3f1fb 48%, #c9e3f5 52%, #e0f0fb 100%);
+  border: 2px solid #9ccbeb;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 rgba(1, 58, 105, 0.15);
+  transition: filter 0.12s, transform 0.12s;
+}
+.theme-penguin .pg-badge:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+/* orange-arrow link ("Read More") */
+.theme-penguin .pg-arrow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(to bottom, #ffd36a, var(--pg-orange));
+  border: 2px solid #c97a00;
+}
+
+/* caption pill under a tile */
+.theme-penguin .pg-caption {
+  background: #fff3bd;
+  border: 2px solid #e6c766;
+  border-radius: 999px;
+}
+
+/* teal home-page cards panel and the footer */
+.theme-penguin .pg-cards {
+  background: var(--pg-teal);
+  border-radius: 22px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.15);
+}
+.theme-penguin .pg-frame {
+  background: linear-gradient(to bottom, #fffbe0, #fff1b0);
+  border: 3px solid var(--pg-ink);
+  border-radius: 14px;
+}
+.theme-penguin .pg-footer {
+  background: linear-gradient(to bottom, #1ea3cf 0, var(--pg-footer) 46px);
+}
+
+/* home-page ticker */
+.theme-penguin .pg-ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: pg-ticker 38s linear infinite;
+}
+@keyframes pg-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.theme-penguin :focus-visible {
+  outline: 3px solid var(--pg-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-penguin .pg-ticker-track,
+  .theme-penguin .pg-playnow-label {
+    animation: none !important;
+  }
+  .theme-penguin .pg-bigpill,
+  .theme-penguin .pg-badge,
+  .theme-penguin .pg-playnow-over {
+    transition: none;
+  }
+}
+
+/* the home page's Flash scene: 2560 x 510 at full size, cropped by the window; below 1200px wide it scales
+   down so the whole island stays in view */
+.theme-penguin .pg-hero {
+  height: min(510px, 42.5vw);
+  /* the movie leaves the sea transparent: the page behind it was the ocean */
+  background: linear-gradient(to bottom, #00529b 0, #0169b4 40%, var(--pg-ocean) 42%);
+}
+.theme-penguin .pg-scene {
+  width: min(2560px, 213.33vw);
+}
+
+/* the Play Now button: the bright top layer fades out on hover and the label pops (PlayNowButton.as) */
+.theme-penguin .pg-playnow .pg-playnow-over {
+  opacity: 0.85;
+  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.theme-penguin .pg-playnow:hover .pg-playnow-over,
+.theme-penguin .pg-playnow:focus-visible .pg-playnow-over {
+  opacity: 0;
+  transition-duration: 0.4s;
+}
+.theme-penguin .pg-playnow:hover .pg-playnow-label,
+.theme-penguin .pg-playnow:focus-visible .pg-playnow-label {
+  animation: pg-pop 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@keyframes pg-pop {
+  from {
+    transform: scale(0.85);
+  }
+}
+
+/* map places: pointed at or focused, they pop out (the clip's second frame) with a white outline */
+.theme-penguin .pg-place {
+  cursor: pointer;
+  outline: none;
+}
+.theme-penguin .pg-place.is-hot {
+  filter: url(#pg-place-outline);
+}
+/* the in-game hint bubble */
+.theme-penguin .pg-hint {
+  padding: 3px 12px 4px;
+  border: 2px solid var(--pg-navy);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--pg-title);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 rgba(0, 30, 70, 0.3);
+}
+.theme-penguin .pg-hint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-right: 2px solid var(--pg-navy);
+  border-bottom: 2px solid var(--pg-navy);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
