@@ -26,6 +26,14 @@ unfinished; view it meanwhile with `document.cookie = "theme=<id>; path=/"` in t
 
 The Deadlock dashboard and the 404 page always use the classic theme's frame (`src/themes/classic/Chrome.tsx`).
 
+The themes:
+
+- `classic`: the default.
+- `penguin` (Penguin Island): a homage to 2011-era kids' game websites. It has subpages at `/?page=about`,
+  `experience`, `projects` and `contact`, which the server renders from the URL and the browser switches between
+  without reloading (`src/themes/penguin/nav.tsx`). All its art is original SVG in `src/themes/penguin/art/`;
+  one `Penguin` component draws every character.
+
 ## Deadlock Meta Analyzer
 
 `/deadlock-meta-analyzer` (`src/app/deadlock-meta-analyzer`) is a client-side dashboard over the results of the

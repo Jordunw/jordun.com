@@ -10,6 +10,7 @@ export interface ThemeInfo {
 /** Every theme, in the order the picker lists them. */
 export const THEMES = {
   classic: { label: "Classic" },
+  penguin: { label: "Penguin Island" },
 } satisfies Record<string, ThemeInfo>;
 
 export type ThemeId = keyof typeof THEMES;

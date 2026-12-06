@@ -9,6 +9,7 @@ import type { ThemeId, ThemeProps } from "./themes";
 // component does not split client components (Next 15.1).
 const THEME_COMPONENTS = {
   classic: dynamic(() => import("./classic")),
+  penguin: dynamic(() => import("./penguin")),
 } satisfies Record<ThemeId, ComponentType<ThemeProps>>;
 
 /** Renders the given theme. */

@@ -20,6 +20,10 @@ export interface Project {
   href: string;
   /** "repo": its source on GitHub. "page": a page on this site. */
   kind: "repo" | "page";
+  /** one or two sentences on what it is */
+  summary?: string;
+  /** the project to show off first (themes may badge it as new) */
+  featured?: boolean;
 }
 
 export interface Content {
@@ -28,6 +32,8 @@ export interface Content {
   role: string;
   school: string;
   location: string;
+  /** IANA time zone, for themes that show my local time */
+  timezone: string;
   about: Inline[];
   links: { github: string; linkedin: string; email: string; resume: string };
   /** in display order */
@@ -43,6 +49,7 @@ export const content: Content = {
   role: "Software Developer",
   school: "Drexel University",
   location: "Philadelphia, PA",
+  timezone: "America/New_York",
   about: [
     "I am a computer science major at ",
     { text: "Drexel University", href: "https://drexel.edu" },
@@ -87,7 +94,18 @@ export const content: Content = {
   ],
   projects: [
     { title: "Handmade Synthesizer", href: `${GITHUB}/synthesizer`, kind: "repo" },
-    { title: "Personal Website", href: `${GITHUB}/jordun.com`, kind: "repo" },
-    { title: "Deadlock Meta Analyzer", href: "/deadlock-meta-analyzer", kind: "page" },
+    {
+      title: "Personal Website",
+      href: `${GITHUB}/jordun.com`,
+      kind: "repo",
+      summary: "This site: Next.js and Tailwind, with themes that each bring their own layout.",
+    },
+    {
+      title: "Deadlock Meta Analyzer",
+      href: "/deadlock-meta-analyzer",
+      kind: "page",
+      summary: "State-adjusted hero, item, counter and build analysis of recent Deadlock matches.",
+      featured: true,
+    },
   ],
 };

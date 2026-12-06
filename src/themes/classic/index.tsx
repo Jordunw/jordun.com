@@ -9,7 +9,15 @@ import ProjectRow from "./ProjectRow";
 
 export default function Classic({ content }: ThemeProps) {
   return (
-    <Chrome content={content} themePicker={<ThemePicker current="classic" />}>
+    <Chrome
+      content={content}
+      themePicker={
+        <ThemePicker
+          current="classic"
+          className="mx-1 h-12 cursor-pointer rounded-md border bg-backgroundlight px-2 text-sm text-cwhite transition-all duration-100 ease-in-out hover:-translate-y-1 hover:bg-primarylight hover:shadow-xl"
+        />
+      }
+    >
       <div className="flex flex-col items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32">
         {/* TITLE */}
         <div className="flex flex-col min-w-full items-center align-middle h-screen py-[25vh] overflow-hidden">
