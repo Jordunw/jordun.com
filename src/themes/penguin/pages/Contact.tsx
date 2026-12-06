@@ -49,7 +49,7 @@ export default function Contact({ content }: { content: Content }) {
         <br />
         <p className="text-[15px]">
           You can reach me through email or LinkedIn, whether for business or
-          just to say hi. I'd love to hear from you!
+          just to say hi. I&apos;d love to hear from you!
         </p>
       </div>
       <div className="mt-5 grid gap-5 md:grid-cols-3">
