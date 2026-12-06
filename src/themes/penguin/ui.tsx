@@ -1,9 +1,9 @@
 "use client";
 
-import type { AnchorHTMLAttributes, ComponentProps, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 import type { Inline } from "@/content";
 import { Arrow } from "./art/Icons";
-import Penguin from "./art/Penguin";
+import Character, { type CharacterId } from "./art/Character";
 import { PageLink, type PageId } from "./nav";
 
 /** Where a link goes: one of the theme's pages, or a URL (external ones open in a new tab). */
@@ -27,19 +27,11 @@ export function ArrowLink({ to, children, className = "" }: { to: Target; childr
   );
 }
 
-/** The glossy light-blue badge in a page's title band, with a penguin peeking out of its left end. */
-export function ActionBadge({
-  to,
-  label,
-  penguin,
-}: {
-  to: Target;
-  label: string;
-  penguin: ComponentProps<typeof Penguin>;
-}) {
+/** The glossy light-blue badge in a page's title band, with a character peeking out of its left end. */
+export function ActionBadge({ to, label, character }: { to: Target; label: string; character: CharacterId }) {
   return (
     <TLink to={to} className="pg-badge relative flex h-[50px] items-center gap-2 pl-[70px] pr-4 text-[12px] font-bold uppercase tracking-wide text-[#1c5aa0]">
-      <Penguin {...penguin} className="absolute bottom-0 left-2 h-[70px] w-auto" />
+      <Character id={character} className="absolute bottom-0.5 left-3 h-[62px] w-auto max-w-none" />
       {label}
       <Arrow className="h-3.5 w-4 [&_path]:fill-[#1c5aa0] [&_path]:stroke-[#1c5aa0]" />
     </TLink>

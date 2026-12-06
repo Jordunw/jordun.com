@@ -1,8 +1,7 @@
 "use client";
 
-import type { ComponentProps } from "react";
 import type { Content } from "@/content";
-import Penguin from "../art/Penguin";
+import Character, { type CharacterId } from "../art/Character";
 import HomeScene, { type HomeLines } from "../scenes/HomeScene";
 import { TLink, type Target } from "../ui";
 
@@ -14,15 +13,25 @@ const LINES: HomeLines = {
   badge: ["NEW", "PROJECT!"],
 };
 
-type Card = { title: string; blurb: string; cta: string; to: Target; penguin: ComponentProps<typeof Penguin> };
+/**
+ * A character standing in a card's frame: how tall it is drawn, how far its feet go below the frame (hidden),
+ * and how far right of center it stands, in pixels.
+ */
+type Pose = { id: CharacterId; height: number; sink: number; x?: number };
+
+type Card = { title: string; blurb: string; cta: string; to: Target; character: Pose };
 
 function Card({ card }: { card: Card }) {
   return (
     <div className="flex flex-col">
       <TLink to={card.to} className="group pg-frame relative mt-10 block h-[112px]" aria-label={card.title}>
-        {/* the penguin stands in the frame and pokes out of its top */}
+        {/* the character stands in the frame and pokes out of its top */}
         <span className="absolute inset-x-0 bottom-0 top-[-70px] [clip-path:inset(0_3px_3px_3px_round_0_0_11px_11px)]">
-          <Penguin {...card.penguin} className="absolute bottom-[-36px] left-1/2 h-[184px] w-auto -translate-x-1/2 transition-transform duration-150 group-hover:-translate-y-1.5" />
+          <Character
+            id={card.character.id}
+            className="absolute w-auto max-w-none -translate-x-1/2 transition-transform duration-150 group-hover:-translate-y-1.5"
+            style={{ height: card.character.height, bottom: -card.character.sink, left: `calc(50% + ${card.character.x ?? 0}px)` }}
+          />
         </span>
       </TLink>
       <h2 className="pg-display pg-soft-shadow mt-3 text-[24px] leading-tight text-white">{card.title}</h2>
@@ -42,35 +51,35 @@ export default function Home({ content }: { content: Content }) {
       blurb: "Meet the penguin behind the keyboard: who I am and where I study.",
       cta: "Learn more",
       to: { page: "about" },
-      penguin: { color: "#2a7fd4", accessories: ["scarf"], wave: true },
+      character: { id: "herbert", height: 240, sink: 66 },
     },
     {
       title: "Experience",
       blurb: "The places I've worked and what I built while I was there.",
       cta: "See my jobs",
       to: { page: "experience" },
-      penguin: { color: "#3aa84b", accessories: ["tie"], accent: "#2f62c0" },
+      character: { id: "rockhopper", height: 230, sink: 60 },
     },
     {
       title: "Projects",
       blurb: "Things I've built in my spare time, from synths to stats.",
       cta: "Check it out",
       to: { page: "projects" },
-      penguin: { color: "#f08a24", accessories: ["hardhat", "wrench"], wave: true },
+      character: { id: "gary", height: 215, sink: 50, x: 12 },
     },
     {
       title: "Résumé",
       blurb: "The whole story on one page. Opens as a PDF.",
       cta: "Open résumé",
       to: { href: content.links.resume, external: true },
-      penguin: { color: "#d8343a", accessories: ["paper"], wave: true },
+      character: { id: "auntArctic", height: 230, sink: 60 },
     },
     {
       title: "Contact",
       blurb: "Send me a message, or find me on GitHub and LinkedIn.",
       cta: "Say hi",
       to: { page: "contact" },
-      penguin: { color: "#8a55c8", accessories: ["mailbag"] },
+      character: { id: "rookie", height: 230, sink: 60 },
     },
   ];
   return (

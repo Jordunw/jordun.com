@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import type { Content } from "@/content";
-import Penguin from "../art/Penguin";
+import Character from "../art/Character";
 import { ActionBadge, ArrowLink, Sheet } from "../ui";
 
 export default function Contact({ content }: { content: Content }) {
@@ -16,7 +16,7 @@ export default function Contact({ content }: { content: Content }) {
     <Sheet
       title="Contact"
       action={
-        <ActionBadge to={{ href: resume, external: true }} label="Résumé" penguin={{ color: "#d8343a", accessories: ["paper"], wave: true }} />
+        <ActionBadge to={{ href: resume, external: true }} label="Résumé" character="auntArctic" />
       }
     >
       <p className="text-[15px]">Want to work together, or just say hi? Pick a mailbox!</p>
@@ -40,7 +40,7 @@ export default function Contact({ content }: { content: Content }) {
         ))}
       </div>
       <section className="pg-ice mt-8 flex flex-col items-center gap-6 p-6 sm:flex-row">
-        <Penguin color="#8a55c8" accessories={["mailbag"]} className="h-[150px] w-auto shrink-0" />
+        <Character id="rookie" className="h-[160px] w-auto max-w-none shrink-0" />
         <div>
           <h2 className="pg-display text-[24px] text-[#0052ae]">Prefer paper?</h2>
           <p className="mt-1 text-[14px]">My résumé has the whole story on one page.</p>

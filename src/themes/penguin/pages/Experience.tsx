@@ -2,7 +2,7 @@
 
 import type { Content, Job } from "@/content";
 import { LetterBadge } from "../art/Icons";
-import Penguin from "../art/Penguin";
+import Character from "../art/Character";
 import { PageLink, slug } from "../nav";
 import { ActionBadge, ArrowLink, Sheet } from "../ui";
 
@@ -18,7 +18,6 @@ const dates = (j: Job) => `${j.start} – ${j.end ?? "Present"}`;
 
 export default function Experience({ content, job }: { content: Content; job: string | null }) {
   const sel = selectedJob(content, job);
-  const i = content.experience.indexOf(sel);
   return (
     <Sheet
       title="Experience"
@@ -26,7 +25,7 @@ export default function Experience({ content, job }: { content: Content; job: st
         <ActionBadge
           to={{ href: content.links.linkedin, external: true }}
           label="LinkedIn"
-          penguin={{ color: "#3aa84b", accessories: ["tie"], accent: "#2f62c0" }}
+          character="rookie"
         />
       }
     >
@@ -62,12 +61,7 @@ export default function Experience({ content, job }: { content: Content; job: st
           <ArrowLink to={{ href: sel.url, external: true }} className="mt-6">
             Visit {sel.company}
           </ArrowLink>
-          <Penguin
-            color={COLORS[i % COLORS.length]}
-            accessories={["tie", "laptop"]}
-            accent="#2f62c0"
-            className="absolute bottom-0 right-6 hidden h-[200px] w-auto md:block"
-          />
+          <Character id="rockhopper" className="absolute bottom-0 right-5 hidden h-[200px] w-auto max-w-none md:block" />
         </section>
       </div>
       <section className="pg-cream mt-6 p-5">

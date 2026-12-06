@@ -37,7 +37,7 @@ export default function Projects({ content }: { content: Content }) {
         <ActionBadge
           to={{ href: content.links.github, external: true }}
           label="GitHub"
-          penguin={{ color: "#f08a24", accessories: ["hardhat"] }}
+          character="gary"
         />
       }
     >

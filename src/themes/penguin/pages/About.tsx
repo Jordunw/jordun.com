@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Content } from "@/content";
 import { ClockIcon, PinIcon } from "../art/Icons";
-import Penguin from "../art/Penguin";
+import Character from "../art/Character";
 import { ActionBadge, ArrowLink, Rich, Sheet, Widget } from "../ui";
 
 /** The current time, ticking. Null until mounted, so the server and the first client render agree. */
@@ -45,7 +45,7 @@ export default function About({ content }: { content: Content }) {
     <Sheet
       title="About Me"
       action={
-        <ActionBadge to={{ href: content.links.resume, external: true }} label="Résumé" penguin={{ color: "#d8343a", accessories: ["paper"], wave: true }} />
+        <ActionBadge to={{ href: content.links.resume, external: true }} label="Résumé" character="auntArctic" />
       }
     >
       <div className="grid gap-6 md:grid-cols-[1fr_250px]">
@@ -62,7 +62,7 @@ export default function About({ content }: { content: Content }) {
               </div>
             ))}
           </dl>
-          <Penguin color="#2a7fd4" accessories={["scarf"]} wave className="absolute -bottom-2 right-3 hidden h-[190px] w-auto md:block" />
+          <Character id="herbert" className="absolute bottom-0 right-4 hidden h-[200px] w-auto max-w-none md:block" />
         </section>
         <aside className="space-y-5">
           <TimeZone content={content} />
