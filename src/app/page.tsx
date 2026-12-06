@@ -5,7 +5,7 @@ import { LinkHoverAnimation, scrollToSection } from "@/utils";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-32">
+    <div className="flex flex-col items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-32">
       {/* TITLE */}
       <div className="flex flex-col min-w-full items-center align-middle h-screen py-[25vh] overflow-hidden">
         <div>
@@ -42,18 +42,14 @@ export default function Home() {
           <h2 className="text-2xl text-cwhite font-semibold">About Me</h2>
         </div>
         <p className="md:lg:text-lg text-sm text-cwhite md:lg:max-w-3xl max-w-sm text-pretty">
-          I am a computer science major with a Japanese minor at{" "}
+          I am a computer science major at{" "}
           <a className="group relative" href="https://drexel.edu">
             Drexel University
             <LinkHoverAnimation />
           </a>{" "}
-          (grad. 2027). I have 1.5 years of professional experience in web
-          development, and several years worth of personal experience in desktop
-          application and game development.
-          <br />
-          <br />
-          I am currently looking for co-op work for the fall/winter terms at
-          Drexel (Sept 2025 - Mar 2026).
+          (grad. 2027). I have 2.5 years of professional experience in web
+          development, as well as several years worth of personal experience in
+          desktop application and game development.
           <br />
           <br />
         </p>
@@ -69,13 +65,14 @@ export default function Home() {
         <p className="text-2xl font-semibold text-cwhite max-w-3xl">
           Work Experience
         </p>
-        <div className="flex flex-row space-x-4 py-8 max-w-3xl">
+        <div className="flex flex-col py-2"></div>
+        <div className="flex flex-row space-x-4 py-2 max-w-3xl w-full">
           <div
             className="flex-1 bg-gradient-to-tr from-primarygradient to-primarygradient2 p-6 rounded-md shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-200 ease-in-out cursor-pointer"
             onClick={() => window.open("https://nuuly.com/", "_blank")}
           >
             <h3 className="md:lg:text-xl text-lg text-cwhite font-semibold">
-              Software Developer Co-op
+              Software Developer
             </h3>
             <p className="md:lg:text-sm text-xs text-cwhite mt-2">
               Nuuly/URBN - Philadelphia, PA
@@ -87,6 +84,8 @@ export default function Home() {
               applications in Kotlin.
             </p>
           </div>
+        </div>
+        <div className="flex flex-row space-x-4 py-2 max-w-3xl w-full">
           <div
             className="flex-1 bg-gradient-to-tr from-primarygradient2 to-primarygradient p-6 rounded-md shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 ease-in-out cursor-pointer"
             onClick={() =>
@@ -104,6 +103,26 @@ export default function Home() {
             <p className="text-cwhite mt-2">
               Full stack development on tax and wealth applications in Java,
               PostgreSQL, and AngularJS.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-row space-x-4 py-2 max-w-3xl w-full">
+          <div
+            className="flex-1 bg-gradient-to-tr from-primarygradient to-primarygradient2 p-6 rounded-md shadow-lg hover:-translate-y-1 hover:shadow-xl transition-all duration-200 ease-in-out cursor-pointer"
+            onClick={() => window.open("https://vanguard.com/", "_blank")}
+          >
+            <h3 className="md:lg:text-xl text-lg text-cwhite font-semibold">
+              Application Engineer
+            </h3>
+            <p className="md:lg:text-sm text-xs text-cwhite mt-2">
+              Vanguard - Malvern, PA
+              <br />
+              <i>Sept 2025 - Present</i>
+            </p>
+            <p className="text-cwhite mt-2">
+              Application architecture and development in AWS (Lambda, S3,
+              Eventbridge), software resiliency testing, and SLO creation &
+              monitoring.
             </p>
           </div>
         </div>
