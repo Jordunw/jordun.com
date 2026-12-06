@@ -21,9 +21,12 @@ out = Path(__file__).resolve().parents[2] / "public" / "penguin"
 # scene: (page, viewport width, selector of the stage box, crop to the middle this many pixels wide)
 SCENES = {
     "homepage": ("/", 2560, ".pg-scene", 1600),
+    "backdrop": ("/?page=about", 2560, ".pg-backdrop .pg-scene", None),
     "map": ("/?page=map", 1000, ".pg-game", None),
     "igloo": ("/?page=igloo", 1000, ".pg-game", None),
 }
+# the page content over the backdrop, hidden for its picture
+HIDE = {"backdrop": "main > :not(.pg-backdrop) { visibility: hidden !important; }"}
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
@@ -34,6 +37,8 @@ with sync_playwright() as p:
         page.clock.install(time=datetime(2011, 4, 30, 12, 0))  # daytime, for the igloo
         page.goto(base + path, wait_until="networkidle")
         page.wait_for_selector(f"{selector} svg[viewBox] > g", state="attached", timeout=60000)
+        if name in HIDE:
+            page.add_style_tag(content=HIDE[name])
         page.wait_for_timeout(500)
         img = Image.open(io.BytesIO(page.locator(selector).screenshot())).convert("RGB")
         if crop and img.width > crop:

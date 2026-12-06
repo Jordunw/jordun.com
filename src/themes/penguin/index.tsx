@@ -3,7 +3,6 @@
 import { useSearchParams } from "next/navigation";
 import type { Content } from "@/content";
 import type { ThemeProps } from "../themes";
-import IceEdges from "./art/IceEdges";
 import { fontVariables } from "./fonts";
 import { Footer, Header, type Strip } from "./Frame";
 import { slug, usePage, type PageId } from "./nav";
@@ -15,6 +14,7 @@ import IglooPage from "./pages/Igloo";
 import MapPage from "./pages/Map";
 import Projects from "./pages/Projects";
 import "./penguin.css";
+import Backdrop from "./scenes/Backdrop";
 import { activePlaces } from "./scenes/places";
 
 // Penguin Island: the site as a 2011-era kids' game website. Pages are /?page=<id> (see nav.tsx).
@@ -81,9 +81,9 @@ export default function PenguinIsland({ content }: ThemeProps) {
   const job = useSearchParams().get("job");
   return (
     <div className={`theme-penguin ${fontVariables} relative flex min-h-screen flex-col overflow-x-clip`}>
-      {page !== "home" && <IceEdges />}
       <Header content={content} page={page} strip={stripFor(page, content, job)} />
-      <main>
+      <main className="relative">
+        {page !== "home" && <Backdrop />}
         {page === "home" && <Home content={content} />}
         {page === "about" && <About content={content} />}
         {page === "experience" && <Experience content={content} job={job} />}

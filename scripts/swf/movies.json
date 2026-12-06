@@ -7,6 +7,13 @@
     "symbols": ["MainBackground", "IslandGraphic", "JetpackSmoke"]
   },
   {
+    "name": "backdrop",
+    "src": "assets/swf/homepage/WwwSceneSwfHomepageScene_2.swf",
+    "out": "public/penguin/backdrop.json",
+    "noRoot": true,
+    "symbols": ["MainBackground", "GreenPuffleGraphic", "JetpackSmoke", { "name": "HydroHopper", "id": 30 }, { "name": "JetpackPenguin", "id": 55 }]
+  },
+  {
     "name": "map",
     "src": "assets/swf/map/Map2011.swf",
     "out": "public/penguin/map.json",

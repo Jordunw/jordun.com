@@ -316,8 +316,9 @@ function reachable(swf, start) {
 }
 
 /**
- * @param spec  { name, src, out, symbols?: string[] (library symbols the code creates, by class/export name),
- *                drop?: string[] (instance names to leave off the main timeline), noRoot?: true }
+ * @param spec  { name, src, out, symbols?: (string | { name, id })[] (library symbols the code creates: by class or
+ *                export name, or an unnamed one by character id under a name of our own), drop?: string[] (instance
+ *                names to leave off the main timeline), noRoot?: true }
  */
 export function convert(spec) {
   const src = resolve(ROOT, spec.src);
@@ -333,9 +334,10 @@ export function convert(spec) {
     const start = [];
     if (rootDef) for (const p of rootDef.p) start.push(p.c);
     const symbols = {};
-    for (const name of spec.symbols ?? []) {
-      const id = swf.symbols.get(name) ?? [...swf.symbols].find(([n]) => n.endsWith("." + name))?.[1];
-      if (id === undefined) throw new Error(`${spec.name}: no symbol ${name}`);
+    for (const sym of spec.symbols ?? []) {
+      const name = typeof sym === "string" ? sym : sym.name;
+      const id = typeof sym === "string" ? (swf.symbols.get(name) ?? [...swf.symbols].find(([n]) => n.endsWith("." + name))?.[1]) : sym.id;
+      if (id === undefined || !swf.chars.has(id)) throw new Error(`${spec.name}: no symbol ${name}`);
       symbols[name] = id;
       start.push(id);
     }

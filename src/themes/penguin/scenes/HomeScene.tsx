@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { useCallback, useRef } from "react";
 import FlashStage, { type SceneContext } from "../flash/FlashStage";
-import { Clip, Shape, TextField, easeOutQuart, linear, tween, type DisplayObject } from "../flash/player";
+import { Clip, Shape, TextField, tween, type DisplayObject } from "../flash/player";
 import { burbank, comicrazy } from "../fonts";
+import { flyers } from "./flyers";
 
 // The 2011 clubpenguin.com home page scene (assets/swf/homepage/WwwSceneSwfHomepageScene_2.swf). The movie built
 // itself in ActionScript; this is that code (MainMediator and the views/ classes) ported, with two changes:
@@ -158,105 +159,20 @@ function build({ stage, movies: [movie], reducedMotion }: SceneContext, lines: H
   } else hover(pair, () => pair.play());
 
   // in the background, in turns: a hydro hopper both ways, the green puffle, the jetpack penguin
-  const hopper = island.get("hydroHopper");
-  const rider = hopper.get("hydro.waveRider");
-  rider.addFrameScript(1, () => rider.stop());
-  rider.gotoAndStop(1);
-  hover(hopper, () => rider.play());
-  hopper.setMatrix([-1, 0, 0, 1, -1280, 205]);
-  const puffle = island.get("greenpuffle");
-  puffle.x = 0;
-  puffle.y = 105;
-  puffle.visible = false;
-  puffle.gotoAndStop(1);
-  const jet = island.get("jetpackPenguin");
-  jet.x = 1280;
-  jet.y = 45;
-  jet.visible = false;
-  jet.gotoAndStop(1);
-
-  let next = 2;
-  const done = (clip: Clip) => {
-    clip.stop();
-    clip.visible = false;
-    if (next === 1 || next === 2) {
-      hopper.visible = true;
-      hopper.setMatrix(next === 1 ? [-1, 0, 0, 1, -1280, 205] : [1, 0, 0, 1, 1280, 205]);
-      hopper.gotoAndPlay(1);
-      next++;
-    } else if (next === 3) {
-      puffle.visible = true;
-      puffle.x = -1280;
-      puffle.gotoAndPlay(1);
-      next++;
-    } else {
-      jet.visible = true;
-      jet.x = 1280;
-      jet.gotoAndPlay(1);
-      next = 1;
-    }
-  };
-  hopper.addFrameScript(250, () => done(hopper));
-  puffle.addFrameScript(346, () => done(puffle));
-
-  // the jetpack leaves a smoke trail: sideways, then straight up, then sideways again
-  let smoke: { o: DisplayObject; off: (() => void)[] }[] = [];
-  let trail: "side" | "up" | null = null;
-  const clearSmoke = () => {
-    for (const s of smoke) {
-      s.off.forEach((f) => f());
-      s.o.parent?.removeChild(s.o);
-    }
-    smoke = [];
-    trail = null;
-  };
-  jet.addFrameScript(1, () => (trail = "side"));
-  jet.addFrameScript(133, clearSmoke);
-  jet.addFrameScript(136, () => (trail = "up"));
-  jet.addFrameScript(174, clearSmoke);
-  jet.addFrameScript(176, () => (trail = "side"));
-  jet.addFrameScript(270, () => {
-    clearSmoke();
-    done(jet);
-  });
-  offs.push(
-    stage.onFrame(() => {
-      if (!trail || !jet.visible) return;
-      const holder = jet.find("jetpackPenguin");
-      if (!holder) return;
-      if (smoke.length < 25) {
-        const puff = holder.addChild(stage.create(movie, "JetpackSmoke"), { bottom: true });
-        puff.rotation += Math.random() * 10;
-        const side = trail === "side";
-        const to = side ? { x: Math.floor(Math.random() * 30) + 80, y: Math.floor(Math.random() * 80) } : { x: Math.floor(Math.random() * 80), y: Math.floor(Math.random() * 30) + 80 };
-        const grow = Math.random() + 5;
-        smoke.push({ o: puff, off: [tween(puff, to, 1, easeOutQuart), tween(puff, { alpha: 0, scaleX: grow, scaleY: grow }, 1.5, linear)] });
-      } else {
-        const old = smoke.shift();
-        old?.off.forEach((f) => f());
-        old?.o.parent?.removeChild(old.o);
-      }
-    }),
-  );
-
-  if (reducedMotion) {
-    // hold still: no hydro hopper, and every looping clip stays on its first frame
-    hopper.visible = false;
-    hopper.stop();
-  }
+  offs.push(flyers(stage, movie, { hopper: island.get("hydroHopper"), puffle: island.get("greenpuffle"), jet: island.get("jetpackPenguin") }, reducedMotion));
   return () => offs.forEach((f) => f());
 }
 
 /** Lay a stage-coordinate box over the scene, in percentages of the stage box. */
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
+/** The picture shown until the scene loads (scripts/swf/snapshots.py): the middle 1600 pixels of the stage. */
+const SNAPSHOT_W = 1600;
+
 /**
  * The scene at its original size (2560 x 510, cropped by the window), scaled down on narrow screens so the island
  * still fits. The badge is a real link laid over the movie, so it works without JavaScript too.
  */
-/** The picture shown until the scene loads (scripts/swf/snapshots.py): the middle 1600 pixels of the stage. */
-const SNAPSHOT_W = 1600;
-
 export default function HomeScene({ lines, badge }: { lines: HomeLines; badge?: { href: string; label: string } }) {
   const badgeHover = useRef<((on: boolean) => void) | null>(null);
   const setup = useCallback((ctx: SceneContext) => build(ctx, lines, badgeHover), [lines]);

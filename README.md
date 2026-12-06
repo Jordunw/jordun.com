@@ -31,7 +31,8 @@ The themes:
 - `classic`: the default.
 - `penguin` (Penguin Island): the 2011 Club Penguin website. It has subpages at `/?page=about`, `experience`,
   `projects`, `contact`, `map` and `igloo`, which the server renders from the URL and the browser switches between
-  without reloading (`src/themes/penguin/nav.tsx`). The home page scene, the map (Play Now) and the igloo are the
+  without reloading (`src/themes/penguin/nav.tsx`). The home page scene (whose sky, with its passing hydro hopper,
+  puffle and jetpack penguin, is also the backdrop of every other page), the map (Play Now) and the igloo are the
   original Flash movies, played by a small player of our own (below); the header's Play Now button is drawn from
   the original too, and the fonts are the ones the movies embedded. The cards' penguins (`art/Penguin.tsx`) are
   original drawings.

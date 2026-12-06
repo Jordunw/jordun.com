@@ -23,7 +23,6 @@ const fmt = (v: number) => String(Math.round(v * 10000) / 10000);
 
 export abstract class DisplayObject {
   parent: Clip | null = null;
-  name = "";
   depth = 0;
   /** Timeline instance id (0 when a script created it). */
   serial = 0;
@@ -42,11 +41,22 @@ export abstract class DisplayObject {
   private _visible = true;
   private timelineVisible = true;
   private shown = { transform: "", opacity: "", filter: "", display: "" };
+  private _name = "";
 
   constructor(
     readonly stage: Stage,
     readonly el: SVGGraphicsElement,
   ) {}
+
+  /** The instance name; also set as the element's data-name, for finding things in devtools and tests. */
+  get name() {
+    return this._name;
+  }
+  set name(v: string) {
+    this._name = v;
+    if (v) this.el.dataset.name = v;
+    else delete this.el.dataset.name;
+  }
 
   /** The node that sits in the parent: the wrapper if there is one. */
   get node(): SVGElement {
@@ -510,7 +520,6 @@ export class Clip extends DisplayObject {
         o.depth = p.d;
         o.serial = p.s;
         o.name = p.n ?? "";
-        if (o.name) o.el.dataset.name = o.name; // for finding things in devtools and tests
         o.parent = this;
         this.timelineKids.set(p.d, o);
         changed = true;

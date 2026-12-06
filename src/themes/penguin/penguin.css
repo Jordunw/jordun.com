@@ -1,4 +1,4 @@
-/* Penguin Island: a 2011-era kids' game website. Colors sampled from period captures; all art is original. */
+/* Penguin Island: the 2011 Club Penguin website. Colors sampled from period captures. */
 .theme-penguin {
   --pg-header: #00559c;
   --pg-sky: #0a5ea7;
@@ -23,19 +23,10 @@
   color: #23384f;
 }
 
-/* the page: header band, sky down to a horizon, ocean below. On <body> so it covers overscroll. */
+/* the page: header band above, ocean below. The sky between is the Flash scene at the top of every page (the
+   home page's hero, or the backdrop behind the others). On <body> so it covers overscroll. */
 body:has(.theme-penguin) {
-  background-color: #0186b1;
-  background-image: linear-gradient(
-    to bottom,
-    #00559c 0,
-    #00559c 120px,
-    #0a5ea7 120px,
-    #0d66ae 300px,
-    #3d8fca 318px,
-    #0186b1 320px
-  );
-  background-repeat: no-repeat;
+  background: linear-gradient(to bottom, #00559c 0, #00559c 200px, #0186b1 200px) no-repeat #0186b1;
 }
 
 .theme-penguin .pg-display {
