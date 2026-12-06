@@ -1,0 +1,40 @@
+/* The classic theme. These variables are the colors behind Tailwind's custom color names (tailwind.config.ts).
+   They are scoped to the theme's frame so another theme can define its own. */
+.theme-classic {
+  --background: #1f3f3f;
+  --background-light: #1d2a3f;
+  --cwhite: #eef2ff;
+  --primary: #386464;
+  --primary-light: #66b1b1;
+  --primary-light-rgb: 102, 177, 177;
+  --primary-light2: #81e6e6;
+  --primary-gradient: #386464;
+  --primary-gradient2: #2b5252;
+  --secondary: #898b98;
+  --secondary-light: #bcbfcc;
+  --tertiary: #c8ddcc;
+}
+
+/* the page background, which has to sit on <body> to cover overscroll */
+body:has(.theme-classic) {
+  background: #1f3f3f;
+  background: linear-gradient(
+    120deg,
+    rgba(29, 42, 43, 1) 0%,
+    rgba(29, 42, 63, 1) 50%,
+    rgba(29, 42, 53, 1) 100%
+  );
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes flash {
+  0% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(var(--primary-light-rgb), 0.1);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
