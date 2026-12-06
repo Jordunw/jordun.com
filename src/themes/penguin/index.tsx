@@ -37,7 +37,7 @@ function stripFor(page: PageId, content: Content, job: string | null): Strip {
       return {
         links: [
           { label: "About Me", to: { page: "about" }, active: true },
-          { label: "Résumé", to: { href: links.resume, external: true } },
+          { label: "Resumé", to: { href: links.resume, external: true } },
           { label: "Contact", to: { page: "contact" } },
         ],
       };
@@ -53,10 +53,15 @@ function stripFor(page: PageId, content: Content, job: string | null): Strip {
     }
     case "projects":
       return {
-        links: content.projects.map((p) => ({ label: p.title, to: { href: p.href, external: p.kind === "repo" } })),
+        links: content.projects.map((p) => ({
+          label: p.title,
+          to: { href: p.href, external: p.kind === "repo" },
+        })),
       };
     case "map":
-      return { links: activePlaces(content).map((p) => ({ label: p.label, to: p.to })) };
+      return {
+        links: activePlaces(content).map((p) => ({ label: p.label, to: p.to })),
+      };
     case "igloo":
       return {
         links: [
@@ -80,8 +85,14 @@ export default function PenguinIsland({ content }: ThemeProps) {
   const page = usePage();
   const job = useSearchParams().get("job");
   return (
-    <div className={`theme-penguin ${fontVariables} relative flex min-h-screen flex-col overflow-x-clip`}>
-      <Header content={content} page={page} strip={stripFor(page, content, job)} />
+    <div
+      className={`theme-penguin ${fontVariables} relative flex min-h-screen flex-col overflow-x-clip`}
+    >
+      <Header
+        content={content}
+        page={page}
+        strip={stripFor(page, content, job)}
+      />
       <main className="relative">
         {page !== "home" && <Backdrop />}
         {page === "home" && <Home content={content} />}

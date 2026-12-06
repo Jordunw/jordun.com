@@ -20,7 +20,7 @@ export function places(content: Content): Place[] {
     { clip: "id_14", name: "Igloos", to: { page: "igloo" }, label: "My Igloo" },
     { clip: "id_3", name: "Dock", to: { page: "contact" }, label: "Contact" },
     { clip: "id_9", name: "Dojo", to: { page: "projects" }, label: "Projects" },
-    { clip: "id_6", name: "Ski Village", to: { href: content.links.resume, external: true }, label: "Résumé" },
+    { clip: "id_6", name: "Ski Village", to: { href: content.links.resume, external: true }, label: "Resumé" },
     { clip: "id_10", name: "Mine", to: { page: "experience" }, label: "Experience" },
     { clip: "id_1", name: "Town" },
     { clip: "id_2", name: "Plaza" },

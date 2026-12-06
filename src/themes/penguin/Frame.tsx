@@ -24,13 +24,16 @@ const TABS: [PageId, string][] = [
 function Logo({ content, small }: { content: Content; small?: boolean }) {
   const last = content.name.slice(content.firstName.length).trim();
   return (
-    <PageLink page="home" aria-label={`${content.name}: home`} className={`block ${small ? "w-[150px]" : "w-[176px] md:w-[196px]"}`}>
+    <PageLink
+      page="home"
+      aria-label={`${content.name}: home`}
+      className={`block ${small ? "w-[150px]" : "w-[176px] md:w-[196px]"}`}
+    >
       <Wordmark first={content.firstName} last={last} glow={!small} />
     </PageLink>
   );
 }
 
-/** "Language Select" in the original; here it switches themes. Hidden while there is only one theme. */
 function ThemeSelect() {
   const setTheme = useSetTheme();
   const [open, setOpen] = useState(false);
@@ -62,7 +65,9 @@ function ThemeSelect() {
                 className="block w-full px-3 py-2 text-left font-bold text-[#0b5bb5] hover:bg-[#e6f5f9] aria-[current]:bg-[#fefde1]"
               >
                 {t.label}
-                {id === "penguin" && <span className="float-right text-[#3aa84b]">✓</span>}
+                {id === "penguin" && (
+                  <span className="float-right text-[#3aa84b]">✓</span>
+                )}
               </button>
             </li>
           ))}
@@ -90,11 +95,18 @@ function StripBar({ strip }: { strip: Strip }) {
     );
   }
   return (
-    <nav aria-label="Section" className="pg-strip flex min-h-10 flex-wrap items-center justify-center gap-y-1 px-4 py-2 text-[12px] font-bold text-white">
+    <nav
+      aria-label="Section"
+      className="pg-strip flex min-h-10 flex-wrap items-center justify-center gap-y-1 px-4 py-2 text-[12px] font-bold text-white"
+    >
       {strip.links.map((l, i) => (
         <Fragment key={l.label}>
           {i > 0 && <span className="px-1.5 text-[var(--pg-orange)]">|</span>}
-          <TLink to={l.to} className={l.active ? "text-[var(--pg-accent)]" : ""} aria-current={l.active ? "true" : undefined}>
+          <TLink
+            to={l.to}
+            className={l.active ? "text-[var(--pg-accent)]" : ""}
+            aria-current={l.active ? "true" : undefined}
+          >
             {l.label}
           </TLink>
         </Fragment>
@@ -103,7 +115,15 @@ function StripBar({ strip }: { strip: Strip }) {
   );
 }
 
-export function Header({ content, page, strip }: { content: Content; page: PageId; strip: Strip }) {
+export function Header({
+  content,
+  page,
+  strip,
+}: {
+  content: Content;
+  page: PageId;
+  strip: Strip;
+}) {
   return (
     <header className="pg-header relative z-20">
       <div className="mx-auto grid max-w-[960px] grid-cols-[minmax(0,1fr)_auto] items-end gap-x-3 px-3 pt-2 md:h-[122px] md:grid-cols-[196px_minmax(0,1fr)_176px] md:grid-rows-[60px_62px] md:pt-0">
@@ -112,13 +132,25 @@ export function Header({ content, page, strip }: { content: Content; page: PageI
         </div>
         <div className="col-start-2 row-start-1 flex flex-col items-center gap-3 self-start md:col-start-3 md:row-span-2">
           <ThemeSelect />
-          <PageLink page="map" aria-label="Play now: open the island map" className="pg-playnow mb-2 block h-[60px] w-[146px] md:h-[66px] md:w-[159px]">
+          <PageLink
+            page="map"
+            aria-label="Play now: open the island map"
+            className="pg-playnow mb-2 block h-[60px] w-[146px] md:h-[66px] md:w-[159px]"
+          >
             <PlayNow />
           </PageLink>
         </div>
-        <nav aria-label="Main" className="col-span-2 row-start-2 flex flex-wrap justify-center gap-x-1 self-end pb-1 pt-2 md:col-span-1 md:col-start-2 md:row-start-1 md:pt-0">
+        <nav
+          aria-label="Main"
+          className="col-span-2 row-start-2 flex flex-wrap justify-center gap-x-1 self-end pb-1 pt-2 md:col-span-1 md:col-start-2 md:row-start-1 md:pt-0"
+        >
           {TABS.map(([id, label]) => (
-            <PageLink key={id} page={id} current={page === id} className="pg-tab pg-display pg-soft-shadow text-[17px] text-white sm:text-[19px] md:text-[21px]">
+            <PageLink
+              key={id}
+              page={id}
+              current={page === id}
+              className="pg-tab pg-display pg-soft-shadow text-[17px] text-white sm:text-[19px] md:text-[21px]"
+            >
               {label}
             </PageLink>
           ))}
@@ -137,7 +169,7 @@ export function Footer({ content }: { content: Content }) {
     ["GitHub", github],
     ["LinkedIn", linkedin],
     ["Email", `mailto:${email}`],
-    ["Résumé", resume, true],
+    ["Resumé", resume, true],
   ];
   return (
     <footer className="relative z-10 flex flex-1 flex-col px-2">
@@ -151,7 +183,12 @@ export function Footer({ content }: { content: Content }) {
             {links.map(([label, href, hot], i) => (
               <Fragment key={label}>
                 {i > 0 && <span className="px-2 text-[#bfe7f6]">|</span>}
-                <a href={href} target="_blank" rel="noopener noreferrer" className={`hover:underline ${hot ? "text-[#ffe36e]" : ""}`}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`hover:underline ${hot ? "text-[#ffe36e]" : ""}`}
+                >
                   {label}
                 </a>
               </Fragment>
@@ -161,15 +198,20 @@ export function Footer({ content }: { content: Content }) {
             © {new Date().getFullYear()} {content.name}. All rights reserved.
           </p>
           <p className="mt-1 text-[10px] text-[#b5e3f3]">
-            A fan-made homage to the 2011 Club Penguin website. Club Penguin and its art belong to Disney; this site is not
-            affiliated with or endorsed by Disney.
+            A fan-made homage to the 2011 Club Penguin website. Club Penguin and
+            its art belong to Disney; this site is not affiliated with or
+            endorsed by Disney.
           </p>
         </div>
         <div className="flex items-end justify-center gap-3">
           <MonitorBadge className="h-14 w-14" />
           <div className="flex h-14 w-[74px] flex-col items-center justify-center rounded-md border-[3px] border-[#1b1b1b] bg-white leading-none">
-            <span className="text-[8px] font-bold tracking-wide text-[#555]">BUILT WITH</span>
-            <span className="pg-display mt-1 text-[16px] text-black">Next.js</span>
+            <span className="text-[8px] font-bold tracking-wide text-[#555]">
+              BUILT WITH
+            </span>
+            <span className="pg-display mt-1 text-[16px] text-black">
+              Next.js
+            </span>
           </div>
         </div>
       </div>
