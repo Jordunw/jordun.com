@@ -8,7 +8,14 @@ import { TLink, type Target } from "../ui";
 /** What the penguins in the scene say when you point at them. */
 const LINES: HomeLines = {
   front: "Hi! Press Play Now to explore!",
-  side: "Psst... the resumé is in the ski lodge!",
+  // hints about the map (Play Now), a new one each time
+  side: [
+    "Psst... the resumé is in the ski lodge!",
+    "Dig around the mine to see past jobs!",
+    "The dojo is full of projects. Hi-yah!",
+    "Want to say hi? Head down to the dock!",
+    "There's a ball to kick in the igloo!",
+  ],
   chat: [
     "Did you see the new project?",
     "The Deadlock one? It's on the badge!",

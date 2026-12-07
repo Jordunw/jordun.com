@@ -21,6 +21,9 @@
   --pg-ink: #1b1b1b;
   font-family: Verdana, Tahoma, Arial, Helvetica, sans-serif;
   color: #23384f;
+  /* the whole page, zoomed to the window (zoom.ts). Under zoom, vw and vh are zoomed too: divide them by it */
+  zoom: var(--pg-zoom, 1);
+  min-height: calc(100vh / var(--pg-zoom, 1));
 }
 
 /* the page: header band above, ocean below. The sky between is the Flash scene at the top of every page (the
@@ -257,12 +260,12 @@ body:has(.theme-penguin) {
 /* the home page's Flash scene: 2560 x 510 at full size, cropped by the window; below 1200px wide it scales
    down so the whole island stays in view */
 .theme-penguin .pg-hero {
-  height: min(510px, 42.5vw);
+  height: min(510px, calc(42.5vw / var(--pg-zoom, 1)));
   /* the movie leaves the sea transparent: the page behind it was the ocean */
   background: linear-gradient(to bottom, #00529b 0, #0169b4 40%, var(--pg-ocean) 42%);
 }
 .theme-penguin .pg-scene {
-  width: min(2560px, 213.33vw);
+  width: min(2560px, calc(213.33vw / var(--pg-zoom, 1)));
 }
 
 /* the Play Now button: the bright top layer fades out on hover and the label pops (PlayNowButton.as) */

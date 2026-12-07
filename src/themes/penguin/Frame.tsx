@@ -8,6 +8,7 @@ import { MonitorBadge } from "./art/Badges";
 import PlayNow from "./art/PlayNow";
 import Wordmark from "./art/Wordmark";
 import { PageLink, type PageId } from "./nav";
+import { setOriginal, useZoom } from "./zoom";
 import { TLink, type Target } from "./ui";
 
 export type StripItem = { label: string; to: Target; active?: boolean };
@@ -163,6 +164,29 @@ export function Header({
   );
 }
 
+/** The "best viewed at 1024×768" monitor: switches between the page fitted to the window and its original size. */
+function SizeToggle() {
+  const { zoom, original } = useZoom();
+  const label = original
+    ? "Click to fit the page to screen"
+    : "Click to view the page at its original 1024×768 size";
+  return (
+    <button
+      type="button"
+      onClick={() => setOriginal(!original)}
+      title={label}
+      aria-label={label}
+      className="pg-sizetoggle h-14 w-14 shrink-0 transition-transform duration-100 hover:-translate-y-1"
+    >
+      <MonitorBadge
+        aria-hidden="true"
+        className="h-full w-full"
+        lines={original ? ["1024", "×768"] : ["Fit to", "screen"]}
+      />
+    </button>
+  );
+}
+
 export function Footer({ content }: { content: Content }) {
   const { github, linkedin, email, resume } = content.links;
   const links: [string, string, boolean?][] = [
@@ -204,7 +228,7 @@ export function Footer({ content }: { content: Content }) {
           </p>
         </div>
         <div className="flex items-end justify-center gap-3">
-          <MonitorBadge className="h-14 w-14" />
+          <SizeToggle />
           <div className="flex h-14 w-[74px] flex-col items-center justify-center rounded-md border-[3px] border-[#1b1b1b] bg-white leading-none">
             <span className="text-[8px] font-bold tracking-wide text-[#555]">
               BUILT WITH

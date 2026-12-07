@@ -16,6 +16,7 @@ import Projects from "./pages/Projects";
 import "./penguin.css";
 import Backdrop from "./scenes/Backdrop";
 import { activePlaces } from "./scenes/places";
+import { ZOOM_SCRIPT, useZoomFit } from "./zoom";
 
 // Penguin Island: the site as a 2011-era kids' game website. Pages are /?page=<id> (see nav.tsx).
 
@@ -84,10 +85,13 @@ function stripFor(page: PageId, content: Content, job: string | null): Strip {
 export default function PenguinIsland({ content }: ThemeProps) {
   const page = usePage();
   const job = useSearchParams().get("job");
+  useZoomFit();
   return (
     <div
-      className={`theme-penguin ${fontVariables} relative flex min-h-screen flex-col overflow-x-clip`}
+      className={`theme-penguin ${fontVariables} relative flex flex-col overflow-x-clip`}
     >
+      {/* zooms the page to the window before it is painted (zoom.ts) */}
+      <script dangerouslySetInnerHTML={{ __html: ZOOM_SCRIPT }} />
       <Header
         content={content}
         page={page}
