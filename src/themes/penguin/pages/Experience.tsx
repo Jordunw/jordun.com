@@ -124,12 +124,12 @@ export default function Experience({
         />
         <div>
           <h2 className="pg-display text-[24px] text-[#0052ae]">
-            I'm pursuing a Bachelor's of Science in Computer Science at Drexel
-            University
+            I&apos;m pursuing a Bachelor&apos;s of Science in Computer Science
+            at Drexel University
           </h2>
           <p className="mt-1 text-[14px]">
-            I'm also working towards a minor in Japanese. I graduate in June
-            2027.
+            I&apos;m also working towards a minor in Japanese. I graduate in
+            June 2027.
           </p>
         </div>
       </section>

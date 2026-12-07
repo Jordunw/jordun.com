@@ -35,6 +35,7 @@ export abstract class DisplayObject {
   wrapper: SVGElement | null = null;
   private m: Matrix = IDENTITY;
   private cx?: ColorTransform;
+  private scriptedCx?: ColorTransform;
   private filters?: Filter[];
   private blend?: number;
   private _alpha = 1;
@@ -146,6 +147,14 @@ export abstract class DisplayObject {
     this.m = m;
     this.render();
   }
+  /** A color transform set by script, in place of the timeline's (undefined gives the timeline's back). */
+  get colorTransform(): ColorTransform | undefined {
+    return this.scriptedCx ?? this.cx;
+  }
+  set colorTransform(cx: ColorTransform | undefined) {
+    this.scriptedCx = cx;
+    this.render();
+  }
 
   /** Listen for a DOM event on the object; returns the unsubscribe function. */
   on<K extends keyof SVGElementEventMap>(type: K, fn: (e: SVGElementEventMap[K]) => void) {
@@ -161,7 +170,7 @@ export abstract class DisplayObject {
   protected render() {
     const [a, b, c, d, tx, ty] = this.m;
     const transform = a === 1 && b === 0 && c === 0 && d === 1 && tx === 0 && ty === 0 ? "" : `matrix(${fmt(a)} ${fmt(b)} ${fmt(c)} ${fmt(d)} ${fmt(tx)} ${fmt(ty)})`;
-    const cx = this.cx;
+    const cx = this.scriptedCx ?? this.cx;
     const colorOnly = cx && (cx[0] !== 1 || cx[1] !== 1 || cx[2] !== 1 || cx[4] || cx[5] || cx[6]);
     let opacity = this._alpha;
     if (cx && !colorOnly) opacity *= Math.max(0, Math.min(1, cx[3] + cx[7] / 255));
@@ -238,14 +247,16 @@ function mix(a: string, b: string, t: number): string {
 }
 
 let measureCtx: CanvasRenderingContext2D | null = null;
-function measure(text: string, font: string) {
+/** The width of `text` in a CSS `font`. */
+export function measure(text: string, font: string) {
   measureCtx ??= document.createElement("canvas").getContext("2d");
   if (!measureCtx) return text.length * 7;
   measureCtx.font = font;
   return measureCtx.measureText(text).width;
 }
 
-function wrapLine(text: string, width: number, font: string): string[] {
+/** Break `text` into lines no wider than `width` in a CSS `font`. */
+export function wrapLine(text: string, width: number, font: string): string[] {
   const words = text.split(/ +/);
   const lines: string[] = [];
   let line = "";

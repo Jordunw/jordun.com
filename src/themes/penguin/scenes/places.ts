@@ -22,7 +22,7 @@ export function places(content: Content): Place[] {
     { clip: "id_9", name: "Dojo", to: { page: "projects" }, label: "Projects" },
     { clip: "id_6", name: "Ski Village", to: { href: content.links.resume, external: true }, label: "Resumé" },
     { clip: "id_10", name: "Mine", to: { page: "experience" }, label: "Experience" },
-    { clip: "id_1", name: "Town" },
+    { clip: "id_1", name: "Town", to: { page: "stage" }, label: "The Stage" },
     { clip: "id_2", name: "Plaza" },
     { clip: "id_4", name: "Snow Forts" },
     { clip: "id_5", name: "Beach" },

@@ -11,6 +11,7 @@ import Contact from "./pages/Contact";
 import Experience, { selectedJob } from "./pages/Experience";
 import Home from "./pages/Home";
 import IglooPage from "./pages/Igloo";
+import StagePage from "./pages/Stage";
 import MapPage from "./pages/Map";
 import Projects from "./pages/Projects";
 import "./penguin.css";
@@ -71,6 +72,14 @@ function stripFor(page: PageId, content: Content, job: string | null): Strip {
           { label: "About Me", to: { page: "about" } },
         ],
       };
+    case "stage":
+      return {
+        links: [
+          { label: "Map", to: { page: "map" } },
+          { label: "The Stage", to: { page: "stage" }, active: true },
+          { label: "My Igloo", to: { page: "igloo" } },
+        ],
+      };
     case "contact":
       return {
         links: [
@@ -106,6 +115,7 @@ export default function PenguinIsland({ content }: ThemeProps) {
         {page === "contact" && <Contact content={content} />}
         {page === "map" && <MapPage content={content} />}
         {page === "igloo" && <IglooPage />}
+        {page === "stage" && <StagePage />}
       </main>
       <Footer content={content} />
     </div>

@@ -6,7 +6,7 @@
 import { useSearchParams } from "next/navigation";
 import type { AnchorHTMLAttributes } from "react";
 
-export const PAGES = ["home", "about", "experience", "projects", "contact", "map", "igloo"] as const;
+export const PAGES = ["home", "about", "experience", "projects", "contact", "map", "igloo", "stage"] as const;
 export type PageId = (typeof PAGES)[number];
 
 /** The page the URL names, or home. */

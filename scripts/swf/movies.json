@@ -5,30 +5,41 @@
     "out": "public/penguin/homepage.json",
     "noRoot": true,
     "symbols": ["MainBackground", "IslandGraphic", "JetpackSmoke"]
-  },
+   },
   {
     "name": "backdrop",
     "src": "assets/swf/homepage/WwwSceneSwfHomepageScene_2.swf",
     "out": "public/penguin/backdrop.json",
     "noRoot": true,
     "symbols": ["MainBackground", "GreenPuffleGraphic", "JetpackSmoke", { "name": "HydroHopper", "id": 30 }, { "name": "JetpackPenguin", "id": 55 }]
-  },
+   },
   {
     "name": "map",
     "src": "assets/swf/map/Map2011.swf",
     "out": "public/penguin/map.json",
     "drop": ["tint", "noteContainer", "navContainer", "id_1", "id_2", "id_3", "id_4"]
-  },
+   },
   {
     "name": "igloo-background",
     "src": "assets/swf/igloo/background.swf",
     "out": "public/penguin/igloo-background.json"
-  },
+   },
   {
     "name": "igloo",
     "src": "assets/swf/igloo/snowy_backyard.swf",
     "out": "public/penguin/igloo.json",
     "drop": ["trash_area", "waypointsClip", "block_mc", "room_area", "wall_area", "pet_area", "triggers_mc"],
     "symbols": ["ball"]
-  }
+   },
+  { "name": "stage", "src": "assets/swf/locations/fairyfables_stage.swf", "out": "public/penguin/stage.json", "drop": ["triggers_mc", "block_mc"] },
+  { "name": "penguin", "src": "assets/swf/penguin/penguin_ingame.swf", "out": "public/penguin/penguin.json", "frames": 8 },
+  { "name": "clothes/casualclassic_head", "src": "assets/swf/penguin/clothes/buttercup/casualclassic_head.swf", "out": "public/penguin/clothes/casualclassic_head.json", "frames": 8 },
+  { "name": "clothes/queensdress_body", "src": "assets/swf/penguin/clothes/buttercup/queensdress_body.swf", "out": "public/penguin/clothes/queensdress_body.json", "frames": 8, "recolor": { "#ffee25": "#cc0000", "#ffcc00": "#cc0000", "#fbcf20": "#b80000" } },
+  { "name": "clothes/redbikershoes_feet", "src": "assets/swf/penguin/clothes/buttercup/redbikershoes_feet.swf", "out": "public/penguin/clothes/redbikershoes_feet.json", "frames": 8 },
+  { "name": "clothes/backtoschool_head", "src": "assets/swf/penguin/clothes/wesley/backtoschool_head.swf", "out": "public/penguin/clothes/backtoschool_head.json", "frames": 8, "recolor": { "#633931": "#f2cc58", "#4b221b": "#c9962f" } },
+  { "name": "clothes/blackdressshoes_feet", "src": "assets/swf/penguin/clothes/wesley/blackdressshoes_feet.swf", "out": "public/penguin/clothes/blackdressshoes_feet.json", "frames": 8 },
+  { "name": "clothes/catburglar_body", "src": "assets/swf/penguin/clothes/wesley/catburglar_body.swf", "out": "public/penguin/clothes/catburglar_body.json", "frames": 8 },
+  { "name": "clothes/catburglar_face", "src": "assets/swf/penguin/clothes/wesley/catburglar_face.swf", "out": "public/penguin/clothes/catburglar_face.json", "frames": 8 },
+  { "name": "clothes/rapier_hand", "src": "assets/swf/penguin/clothes/wesley/rapier_hand.swf", "out": "public/penguin/clothes/rapier_hand.json", "frames": 8 },
+  { "name": "clothes/piratebandana_head", "src": "assets/swf/penguin/clothes/wesley/piratebandana_head.swf", "out": "public/penguin/clothes/piratebandana_head.json", "frames": 8, "recolor": { "#f20000": "#000000", "#b00000": "#000000" } }
 ]

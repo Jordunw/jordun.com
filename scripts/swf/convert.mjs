@@ -106,6 +106,13 @@ function shapeMarkup(svg, id) {
   return tidyNumbers(out).replace(/ d="([^"]*)"/g, (_, d) => ` d="${compactPath(d)}"`);
 }
 
+/** Swap colors in shape markup: `swaps` maps "#rrggbb" to its replacement (any case). */
+function recolor(markup, swaps) {
+  if (!swaps) return markup;
+  const map = new Map(Object.entries(swaps).map(([k, v]) => [k.toLowerCase(), v]));
+  return markup.replace(/#[0-9a-fA-F]{6}/g, (c) => map.get(c.toLowerCase()) ?? c);
+}
+
 /** One FFDec morph shape SVG -> paths with their start and end values. */
 function morphPaths(svg) {
   const paths = [];
@@ -204,14 +211,14 @@ function tidyFilter(f) {
 }
 
 /** Replay a timeline's changes into the full list of placements on each frame, deduplicated. */
-function spriteDef(sprite, actions, keepPlacement = () => true) {
+function spriteDef(sprite, actions, keepPlacement = () => true, maxFrames = Infinity) {
   const list = new Map(); // depth -> entry
   let serial = 0;
   const records = [];
   const index = new Map();
   const frames = [];
   const labels = {};
-  const count = Math.max(sprite.frameCount, sprite.frames.length);
+  const count = Math.min(maxFrames, Math.max(sprite.frameCount, sprite.frames.length));
   for (let i = 0; i < count; i++) {
     const fr = sprite.frames[i];
     if (fr) {
@@ -318,7 +325,9 @@ function reachable(swf, start) {
 /**
  * @param spec  { name, src, out, symbols?: (string | { name, id })[] (library symbols the code creates: by class or
  *                export name, or an unnamed one by character id under a name of our own), drop?: string[] (instance
- *                names to leave off the main timeline), noRoot?: true }
+ *                names to leave off the main timeline), noRoot?: true, frames?: number (keep only the main
+ *                timeline's first frames, and what they use), recolor?: { [from: "#rrggbb"]: "#rrggbb" } (swap
+ *                colors in the shapes) }
  */
 export function convert(spec) {
   const src = resolve(ROOT, spec.src);
@@ -330,7 +339,7 @@ export function convert(spec) {
     const drop = new Set(spec.drop ?? []);
     const keepRoot = (e) => !drop.has(e.name);
 
-    const rootDef = spec.noRoot ? null : spriteDef(swf.root, actions[0], keepRoot);
+    const rootDef = spec.noRoot ? null : spriteDef(swf.root, actions[0], keepRoot, spec.frames);
     const start = [];
     if (rootDef) for (const p of rootDef.p) start.push(p.c);
     const symbols = {};
@@ -350,7 +359,7 @@ export function convert(spec) {
       if (c.type === "shape") {
         const f = join(work, "shapes", `${id}.svg`);
         if (!existsSync(f)) missing.push(id);
-        else chars[id] = { t: "shape", svg: shapeMarkup(readFileSync(f, "utf8"), id) };
+        else chars[id] = { t: "shape", svg: recolor(shapeMarkup(readFileSync(f, "utf8"), id), spec.recolor) };
       } else if (c.type === "morph") {
         const f = join(work, "morphshapes", `${id}.svg`);
         if (!existsSync(f)) missing.push(id);
