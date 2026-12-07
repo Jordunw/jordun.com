@@ -9,7 +9,7 @@ import {
   Shape,
   wrapLine,
   type Button,
-  type DisplayObject,
+  //  type DisplayObject,
 } from "../flash/player";
 import { burbank } from "../fonts";
 import { go, hrefFor } from "../nav";
