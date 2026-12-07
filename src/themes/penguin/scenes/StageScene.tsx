@@ -154,22 +154,22 @@ function build(
 ) {
   const movie = (url: string) => movies[MOVIES.indexOf(url)];
   const offs: (() => void)[] = [];
-  const hover = (o: DisplayObject, label: string) => {
-    const show = (on: boolean) => {
-      if (!on || !area) return setTip(null);
-      const r = o.el.getBoundingClientRect();
-      const b = area.getBoundingClientRect();
-      setTip({
-        label,
-        x: ((r.left + r.width / 2 - b.left) / b.width) * 100,
-        y: ((r.top - b.top) / b.height) * 100,
-      });
-    };
-    offs.push(
-      o.on("pointerenter", () => show(true)),
-      o.on("pointerleave", () => show(false)),
-    );
-  };
+  // const hover = (o: DisplayObject, label: string) => {
+  //   const show = (on: boolean) => {
+  //     if (!on || !area) return setTip(null);
+  //     const r = o.el.getBoundingClientRect();
+  //     const b = area.getBoundingClientRect();
+  //     setTip({
+  //       label,
+  //       x: ((r.left + r.width / 2 - b.left) / b.width) * 100,
+  //       y: ((r.top - b.top) / b.height) * 100,
+  //     });
+  //   };
+  //   offs.push(
+  //     o.on("pointerenter", () => show(true)),
+  //     o.on("pointerleave", () => show(false)),
+  //   );
+  // };
   const room = stage.root.addChild(stage.createRoot(movie(ROOM)));
   // the signs come in the game's four languages, one per frame; the game picked the player's
   for (const c of clips(room)) if (c.def.l?.english) c.gotoAndStop("english");
