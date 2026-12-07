@@ -81,7 +81,7 @@ export default function Contact({ content }: { content: Content }) {
       <section className="pg-ice mt-8 flex flex-col items-center gap-6 p-6 sm:flex-row">
         <Character
           id="rookie"
-          className="h-[160px] w-auto max-w-none shrink-0"
+          className="h-[160px] w-auto max-w-none shrink-0 hover:scale-110 transition-transform duration-300"
         />
         <div>
           <h2 className="pg-display text-[24px] text-[#0052ae]">

@@ -49,7 +49,7 @@ export default function About({ content }: { content: Content }) {
   const facts: [string, string][] = [
     ["Role", content.role],
     ["School", content.school],
-    ["Home base", content.location],
+    ["My Igloo", content.location],
   ];
   return (
     <Sheet
@@ -84,7 +84,7 @@ export default function About({ content }: { content: Content }) {
           </dl>
           <Character
             id="herbert"
-            className="absolute bottom-0 right-4 hidden h-[200px] w-auto max-w-none md:block"
+            className="absolute bottom-0 right-4 hidden h-[200px] w-auto max-w-none md:block hover:scale-110 transition-transform duration-300"
           />
         </section>
         <aside className="space-y-5">

@@ -58,7 +58,7 @@ function kickable(item: DisplayObject, ctx: FurnitureContext) {
 }
 
 export const FURNITURE = {
-  ball: { movie: "/penguin/igloo.json", symbol: "ball", label: "Kick it!", setup: kickable },
+  ball: { movie: "/penguin/igloo.json", symbol: "ball", /*label: "Kick it!",*/ setup: kickable },
 } satisfies Record<string, FurnitureKind>;
 
 /** What is in the igloo, and where (stage pixels; the igloo is 760 x 480). */

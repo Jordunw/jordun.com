@@ -7,6 +7,7 @@ export const CHARACTERS = {
   gary: { name: "Gary", width: 377 },
   auntArctic: { name: "Aunt Arctic", width: 288 },
   rookie: { name: "Rookie", width: 300 },
+  klutzy: { name: "Klutzy", width: 706 },
 } as const;
 
 export type CharacterId = keyof typeof CHARACTERS;
@@ -17,6 +18,7 @@ const FILE: Record<CharacterId, string> = {
   gary: "gary",
   auntArctic: "aunt_arctic",
   rookie: "rookie",
+  klutzy: "klutzy",
 };
 
 /** A character, decorative (no alt text). Size it with a height class and `w-auto`. */
