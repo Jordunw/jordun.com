@@ -166,7 +166,7 @@ export function Header({
 
 /** The "best viewed at 1024×768" monitor: switches between the page fitted to the window and its original size. */
 function SizeToggle() {
-  const { zoom, original } = useZoom();
+  const { original } = useZoom();
   const label = original
     ? "Click to fit the page to screen"
     : "Click to view the page at its original 1024×768 size";
@@ -222,9 +222,8 @@ export function Footer({ content }: { content: Content }) {
             © {new Date().getFullYear()} {content.name}. All rights reserved.
           </p>
           <p className="mt-1 text-[10px] text-[#b5e3f3]">
-            A fan-made homage to the 2011 Club Penguin website. Club Penguin and
-            its art belong to Disney; this site is not affiliated with or
-            endorsed by Disney.
+            An homage to the 2011 Club Penguin website. This site is not
+            affiliated with or endorsed by Disney.
           </p>
         </div>
         <div className="flex items-end justify-center gap-3">

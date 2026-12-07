@@ -24,6 +24,11 @@ export interface Project {
   summary?: string;
   /** the project to show off first (themes may badge it as new) */
   featured?: boolean;
+  /**
+   * a picture of it, from public/ (e.g. "/quickball.webp"; .webp, .png, .jpg or .svg), for themes that show one.
+   * An icon or logo with a transparent background, about 600 pixels across, suits them best.
+   */
+  image?: string;
 }
 
 export interface Content {
@@ -98,7 +103,7 @@ export const content: Content = {
       title: "Personal Website",
       href: `${GITHUB}/jordun.com`,
       kind: "repo",
-      summary: "This site: Next.js and Tailwind, with themes that each bring their own layout.",
+      summary: "This site, made with Next.js and Tailwind.",
     },
     {
       title: "Deadlock Meta Analyzer",
@@ -106,6 +111,13 @@ export const content: Content = {
       kind: "page",
       summary: "State-adjusted hero, item, counter and build analysis of recent Deadlock matches.",
       featured: true,
+    },
+    {
+      title: "Quickball",
+      href: `${GITHUB}/quickball`,
+      kind: "repo",
+      summary: "A Target drop watcher written to help me catch late-night Pokemon TCG restocks.",
+      image: "/quickball.webp",
     },
   ],
 };
