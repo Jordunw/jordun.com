@@ -31,7 +31,7 @@
     "drop": ["trash_area", "waypointsClip", "block_mc", "room_area", "wall_area", "pet_area", "triggers_mc"],
     "symbols": ["ball"]
    },
-  { "name": "stage", "src": "assets/swf/locations/fairyfables_stage.swf", "out": "public/penguin/stage.json", "drop": ["triggers_mc", "block_mc"] },
+  { "name": "stage", "src": "assets/swf/locations/fairyfables_stage.swf", "out": "public/penguin/stage.json", "drop": ["triggers_mc", "block_mc", "interface_mc"] },
   { "name": "penguin", "src": "assets/swf/penguin/penguin_ingame.swf", "out": "public/penguin/penguin.json", "frames": 8 },
   { "name": "clothes/casualclassic_head", "src": "assets/swf/penguin/clothes/buttercup/casualclassic_head.swf", "out": "public/penguin/clothes/casualclassic_head.json", "frames": 8 },
   { "name": "clothes/queensdress_body", "src": "assets/swf/penguin/clothes/buttercup/queensdress_body.swf", "out": "public/penguin/clothes/queensdress_body.json", "frames": 8, "recolor": { "#ffee25": "#cc0000", "#ffcc00": "#cc0000", "#fbcf20": "#b80000" } },

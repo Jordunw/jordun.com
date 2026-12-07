@@ -10,8 +10,8 @@ export default function StagePage() {
       <h1 className="sr-only">The stage</h1>
       <StageScene />
       <p className="pg-soft-shadow mt-4 text-center text-[13px] font-bold text-white">
-        Now watching <i>The Princess Bride</i>. Stay for the whole show, or head
-        back to the{" "}
+        Now watching <i>The Princess Bride</i>. Stay for the whole show, replay
+        a scene on the Switchbox 3000, or head back to the{" "}
         <PageLink page="map" className="underline">
           map
         </PageLink>

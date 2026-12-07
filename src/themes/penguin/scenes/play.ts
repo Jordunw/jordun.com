@@ -57,7 +57,7 @@ export interface Line {
 
 /** How the show is paced, in seconds. */
 export const TIMING = {
-  /** Before the first line. */
+  /** Before the first line: on arriving, and after a press on the switchbox. */
   start: 1,
   /** A line stays up this long, plus `perLetter` for each letter in it... */
   line: 1.5,
@@ -67,6 +67,13 @@ export const TIMING = {
   /** The pause after one pair's scene before the next pair starts. */
   betweenScenes: 2.5,
 };
+
+/**
+ * The Switchbox 3000 in front of the stage. The play runs through once, every scene in order; after that, each
+ * round button acts one scene on its own (by its place in SCENES: 0 is the first), and the lever starts the whole
+ * play over. A press stops whatever is being acted.
+ */
+export const SWITCHBOX = { blue: 0, purple: 1, red: 2 };
 
 export const CAST = {
   // center stage, on the grass
