@@ -1,13 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { PICKABLE, THEME_COOKIE, type ThemeId } from "./themes";
+import { PICKABLE, THEME_COOKIE, THEME_COOKIE_MAX_AGE, type ThemeId } from "./themes";
 
 /** Switches theme: saves it in the cookie the home page reads, then re-renders the page without a full reload. */
 export function useSetTheme() {
   const router = useRouter();
   return (id: ThemeId) => {
-    document.cookie = `${THEME_COOKIE}=${id}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `${THEME_COOKIE}=${id}; path=/; max-age=${THEME_COOKIE_MAX_AGE}; samesite=lax`;
     router.refresh();
   };
 }

@@ -17,6 +17,8 @@ export type ThemeId = keyof typeof THEMES;
 
 export const DEFAULT_THEME: ThemeId = "classic";
 export const THEME_COOKIE = "theme";
+/** How long the theme choice is kept, in seconds: a year. */
+export const THEME_COOKIE_MAX_AGE = 31536000;
 
 /** What every theme's root component receives. */
 export interface ThemeProps {
